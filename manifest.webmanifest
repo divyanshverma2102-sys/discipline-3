@@ -1,0 +1,10 @@
+{
+  "name": "Discipline 34",
+  "short_name": "Discipline 34",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c1220",
+  "theme_color": "#101827",
+  "description": "Daily discipline tracker with 19 activities and 15 habits.",
+  "icons": []
+}

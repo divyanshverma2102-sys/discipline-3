@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Daily Discipline Tracker with 19 routine activities and 15 non-negotiable habits.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Discipline 34</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1220;--panel:#151f31;--panel2:#1c2940;--text:#f4f7fb;--muted:#9eabc0;--line:#2a3850;--green:#40c78a;--blue:#7ba8ff;--gold:#f0c36b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101a2b,#0b1020 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;max-width:760px;margin:auto}h1{font-size:27px;margin:0 0 4px;letter-spacing:-.6px}.sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:0 14px 38px}.top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.card,.section{background:rgba(21,31,49,.96);border:1px solid var(--line);border-radius:18px;padding:15px}
+.metric{font-size:28px;font-weight:750;margin-top:5px}.muted{color:var(--muted);font-size:12px}
+.progress{height:8px;background:#29364c;border-radius:99px;overflow:hidden;margin-top:10px}.fill{height:100%;background:var(--green);width:0;transition:width .2s}
+.tabs{display:flex;gap:8px;overflow:auto;margin:12px 0}.tab,button,select,input{font:inherit}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px}.tab.active{background:#29456c;border-color:#557bb3}
+.section{margin:12px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}h2{font-size:17px;margin:0}.count{font-size:12px;color:var(--muted);white-space:nowrap}
+.item{display:flex;align-items:flex-start;gap:11px;padding:12px 2px;border-top:1px solid rgba(42,56,80,.65)}.item:first-of-type{border-top:0}.item input{width:21px;height:21px;accent-color:var(--green);flex:none;margin:1px 0 0}.item label{line-height:1.35;flex:1}.item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{font-size:13px}.datebar{display:flex;align-items:center;gap:8px}.datebar input{min-width:0;flex:1;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+.dayrow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.day{border:1px solid var(--line);border-radius:9px;padding:8px 2px;text-align:center;font-size:12px;color:var(--muted);min-height:43px}.day strong{display:block;color:var(--text);font-size:13px}.day.done{background:#173b32;border-color:#286b52}.day.today{outline:2px solid var(--blue)}
+.history-list{display:grid;gap:7px;margin-top:10px}.history-row{display:flex;justify-content:space-between;background:var(--panel2);border-radius:10px;padding:10px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+button:active{transform:scale(.98)}.note{background:#192a3c;border-left:3px solid var(--gold);padding:11px;border-radius:9px;color:#d9e2f0;font-size:12px;line-height:1.5}
+@media(min-width:620px){.top{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Discipline 34 <span aria-hidden="true">✦</span></h1>
+  <div class="sub">Small promises. Kept daily.</div>
+</header>
+<main>
+  <div class="datebar">
+    <button id="prev" aria-label="Previous day">‹</button>
+    <input id="date" type="date" aria-label="Choose date">
+    <button id="next" aria-label="Next day">›</button>
+    <button id="today">Today</button>
+  </div>
+  <div class="top">
+    <div class="card"><div class="muted">Today's total</div><div class="metric" id="total">0/34</div><div class="progress"><div class="fill" id="totalbar"></div></div></div>
+    <div class="card"><div class="muted">19 daily activities</div><div class="metric" id="routineCount">0/19</div><div class="progress"><div class="fill" id="routinebar"></div></div></div>
+    <div class="card"><div class="muted">15 non-negotiables</div><div class="metric" id="habitCount">0/15</div><div class="progress"><div class="fill" id="habitbar"></div></div></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-view="today">Daily checklist</button>
+    <button class="tab" data-view="month">Monthly progress</button>
+    <button class="tab" data-view="about">How it works</button>
+  </nav>
+  <div id="dailyView">
+    <section class="section">
+      <div class="section-head"><h2>19 daily activities</h2><span class="count" id="rCount">0 of 19 done</span></div>
+      <div id="routine"></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>15 non-negotiable habits</h2><span class="count" id="hCount">0 of 15 done</span></div>
+      <div id="habits"></div>
+    </section>
+    <div class="toolbar">
+      <button id="clearDay">Clear this day</button>
+      <button id="export">Export my data</button>
+    </div>
+  </div>
+  <div id="monthView" hidden>
+    <section class="section">
+      <div class="section-head"><h2>Monthly overview</h2><span class="count" id="monthLabel"></span></div>
+      <div class="datebar"><button id="monthPrev">‹</button><button id="monthNext">›</button></div>
+      <div class="dayrow" id="calendar"></div>
+      <div class="note" style="margin-top:12px">A day is marked green when all 34 items are checked. Tap any date to review or update that day's checklist.</div>
+    </section>
+    <section class="section">
+      <h2>Monthly summary</h2>
+      <div class="history-list" id="summary"></div>
+    </section>
+  </div>
+  <div id="aboutView" hidden>
+    <section class="section">
+      <h2>About your tracker</h2>
+      <p class="muted" style="line-height:1.7">Your checkmarks are saved on this device in your browser's local storage. They remain when you close and reopen the app. They are not synced to another phone or account.</p>
+      <div class="note">Use the export button regularly to keep a backup. Clearing browser data or uninstalling/resetting the browser may erase locally saved progress.</div>
+      <p class="muted" style="line-height:1.7">Rest days count as active recovery rather than a missed workout. Abstinence goals are personal choices; track them without guilt or shame. Aim for consistent sleep and safe training, not perfection.</p>
+    </section>
+  </div>
+</main>
+<footer>Discipline 34 · Your progress belongs to you</footer>
+<script>
+const routine = [
+["5:30 AM · Wake up","Get up, make your bed and drink water."],
+["5:45 AM · Prayer and meditation","Pray or reflect, then meditate for 10 minutes."],
+["6:00 AM · Morning sunlight","Take a relaxed walk outdoors."],
+["6:30 AM · Shower and get ready","Take a shower; cold water is optional."],
+["7:00 AM · Healthy breakfast","Include protein and fruit where possible."],
+["7:30 AM · Deep study session 1","Focus on your most important subject."],
+["10:00 AM · Break and hydration","Stretch, rest your eyes and drink water."],
+["10:30 AM · Deep study session 2","Continue studying or practise questions."],
+["12:30 PM · Lunch and rest","Eat a balanced meal and take a break."],
+["1:30 PM · Revision and productive work","Assignments, revision or skill development."],
+["3:00 PM · Read 10–15 pages","Choose a book instead of scrolling."],
+["3:30 PM · Relaxation","Spend time with family or unwind offline."],
+["4:00 PM · Workout / active recovery","Train according to your plan; allow recovery."],
+["5:30 PM · Post-workout recovery","Shower, hydrate and have a balanced snack."],
+["6:00 PM · Evening study","Review the day's learning and practise."],
+["7:00 PM · Dinner","Aim to finish before 8 PM if it suits your routine."],
+["7:45 PM · Prayer and goal review","Reflect on your values and tomorrow's priorities."],
+["8:30 PM · Digital detox","Avoid pornography and unnecessary scrolling."],
+["10:00 PM · Sleep","Protect 7–9 hours of sleep; adjust bedtime as needed."]
+];
+const habits = [
+"Cold shower (optional; choose a comfortable temperature)",
+"Reduce unnecessary screen time",
+"Daily workout or planned active recovery",
+"Get morning sunlight",
+"Practise sexual self-control if this is your personal goal",
+"Avoid pornography if that is your goal",
+"Get 7–9 hours of sleep",
+"Finish dinner before 8 PM when practical",
+"Meditate for 10–15 minutes",
+"Eat nutritious, balanced food",
+"Stay hydrated throughout the day",
+"Read books",
+"Pray or reflect daily",
+"Take action toward your goals",
+"Manage impulses and treat yourself and others with respect"
+];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+let selected=new Date(); selected.setHours(12,0,0,0);
+let month=new Date(selected.getFullYear(),selected.getMonth(),1);
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem("discipline34-v1")||"{}")}catch{return {}}}
+function save(){localStorage.setItem("discipline34-v1",JSON.stringify(data))}
+function key(){return iso(selected)}
+function dayData(k=key()){return data[k]||{r:[],h:[]}}
+function toggle(type,i,on){const d=dayData();let a=d[type]||[];d[type]=on?[...new Set([...a,i])]:a.filter(x=>x!==i);data[key()]=d;save();render()}
+function makeItems(items,type){return items.map((item,i)=>{const title=Array.isArray(item)?item[0]:item,desc=Array.isArray(item)?item[1]:"";return `<div class="item"><input type="checkbox" id="${type}${i}" data-type="${type}" data-index="${i}" ${dayData()[type].includes(i)?"checked":""}><label for="${type}${i}">${title}${desc?`<small>${desc}</small>`:""}</label></div>`}).join("")}
+function render(){
+ $("date").value=key();const d=dayData(),r=d.r.length,h=d.h.length,t=r+h;
+ $("total").textContent=`${t}/34`;$("routineCount").textContent=`${r}/19`;$("habitCount").textContent=`${h}/15`;
+ $("totalbar").style.width=t/34*100+"%";$("routinebar").style.width=r/19*100+"%";$("habitbar").style.width=h/15*100+"%";
+ $("rCount").textContent=`${r} of 19 done`;$("hCount").textContent=`${h} of 15 done`;
+ $("routine").innerHTML=makeItems(routine,"r");$("habits").innerHTML=makeItems(habits,"h");
+ document.querySelectorAll('[data-type]').forEach(el=>el.addEventListener("change",e=>toggle(e.target.dataset.type,+e.target.dataset.index,e.target.checked)));
+ renderMonth();
+}
+function renderMonth(){
+ const y=month.getFullYear(),m=month.getMonth(),days=new Date(y,m+1,0).getDate(),offset=new Date(y,m,1).getDay();
+ $("monthLabel").textContent=month.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ let cells=["S","M","T","W","T","F","S"].map(x=>`<div class="day">${x}</div>`).join("");
+ for(let i=0;i<offset;i++)cells+=`<div></div>`;
+ for(let n=1;n<=days;n++){let k=`${y}-${pad(m+1)}-${pad(n)}`,v=data[k]||{r:[],h:[]},done=(v.r?.length||0)+(v.h?.length||0),today=k===iso(new Date()),cls=(done===34?"done ":"")+(today?"today":"");cells+=`<button class="day ${cls}" data-day="${k}"><strong>${n}</strong>${done?`${done}/34`:"—"}</button>`}
+ $("calendar").innerHTML=cells;
+ document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selected=new Date(b.dataset.day+"T12:00:00");show("today");render()});
+ let total=0,daysTracked=0,perfect=0;
+ for(let n=1;n<=days;n++){let v=data[`${y}-${pad(m+1)}-${pad(n)}`];if(v){let c=(v.r?.length||0)+(v.h?.length||0);total+=c;daysTracked++;if(c===34)perfect++}}
+ $("summary").innerHTML=[["Days with activity",daysTracked],["Completed checkmarks",`${total}/${days*34}`],["Perfect 34/34 days",perfect],["Average completion",daysTracked?Math.round(total/(daysTracked*34)*100)+"%":"—"]].map(([a,b])=>`<div class="history-row"><span>${a}</span><strong>${b}</strong></div>`).join("");
+}
+function show(v){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===v));$("dailyView").hidden=v!=="today";$("monthView").hidden=v!=="month";$("aboutView").hidden=v!=="about"}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.view));
+$("date").onchange=e=>{selected=new Date(e.target.value+"T12:00:00");month=new Date(selected.getFullYear(),selected.getMonth(),1);render()};
+$("prev").onclick=()=>{selected.setDate(selected.getDate()-1);render()};$("next").onclick=()=>{selected.setDate(selected.getDate()+1);render()};
+$("today").onclick=()=>{selected=new Date();selected.setHours(12,0,0,0);month=new Date(selected.getFullYear(),selected.getMonth(),1);render()};
+$("monthPrev").onclick=()=>{month.setMonth(month.getMonth()-1);renderMonth()};$("monthNext").onclick=()=>{month.setMonth(month.getMonth()+1);renderMonth()};
+$("clearDay").onclick=()=>{if(confirm("Clear all checkmarks for "+key()+"?")){delete data[key()];save();render()}};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify({app:"Discipline 34",version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="discipline34-backup.json";a.click();URL.revokeObjectURL(a.href)};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body></html>
